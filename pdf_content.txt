@@ -1,0 +1,207 @@
+FICHA DE DOCUMENTACIÓN
+Sistema de Gestión y Pedido de Restaurante (SGPR)
+RESTAURANTE SGPR S.A.S.
+Fecha: Abril 2026          Código: FD-SGPR-001          Rev.: 00          Entregable N° 1
+1. INFORMACIÓN GENERAL
+Nombre del sistema: SGPR – Sistema de Gestión y Pedido de Restaurante
+Integrantes: Jaime Pava, Omar Altamiranda, Jean Carlos Julio, Juan Gómez, David Pérez
+Curso: Administración de Sistemas de Información
+Semestre: Octavo (VIII)
+Docente: Janer E. Pava
+Fecha: Abril 2026
+2. PROBLEMA Y JUSTIFICACIÓN
+Problema:
+En muchos restaurantes la toma de pedidos, las reservas de mesas y la facturación se 
+realizan de forma manual o con herramientas desconectadas entre sí, lo que genera demoras  
+en la atención, errores en las comandas enviadas a cocina, pérdida de pedidos, descontrol 
+del inventario y dificultades para obtener reportes de ventas confiables.
+Justificación:
+El sistema SGPR permite automatizar e integrar los procesos de atención, pedido, cocina y 
+cobro, reduciendo errores humanos, agilizando el servicio, mejorando la experiencia del 
+cliente y brindando al administrador información en tiempo real sobre ventas, platos más 
+vendidos y niveles de inventario para una mejor toma de decisiones.
+3. OBJETIVOS
+Objetivo general:
+Automatizar y gestionar de manera eficiente el proceso de toma de pedidos, reservas de 
+mesas y facturación en un restaurante, garantizando rapidez, exactitud y satisfacción del 
+cliente.
+Objetivos específicos:
+• Registrar clientes y permitir la creación de pedidos a través de un menú interactivo.
+• Gestionar reservas de mesas con validación de disponibilidad por fecha y hora.
+• Permitir a los meseros tomar comandas digitales y asignar mesas físicas.
+• Validar el inventario en tiempo real y calcular totales con impuestos y propinas.
+• Generar facturas electrónicas y comandas impresas en cocina.
+• Brindar al administrador reportes de ventas, estadísticas de platos más vendidos y alertas 
+de stock bajo.
+4. ALCANCE Y LIMITACIONES
+Alcance: Limitaciones:
+• Registro e inicio de sesión de clientes, 
+meseros y administrador.
+• Visualización del menú interactivo y armado  
+de pedidos.
+• Gestión de reservas de mesas.
+• Toma de comandas digitales y asignación • No incluye delivery ni integración con apps 
+de domicilios externas.
+• No gestiona nómina ni liquidación de 
+empleados.
+• No integra sistemas contables externos 
+automáticamente.
+de mesas.
+• Validación de inventario, cálculo de totales, 
+impuestos y propinas.
+• Generación de factura electrónica y 
+comanda impresa en cocina.
+• Reportes de ventas, estadísticas y alertas 
+de stock.• Requiere conexión a internet para 
+sincronización y facturación electrónica.
+• La versión inicial no contempla app móvil 
+nativa para el cliente.
+5. ACTORES DEL SISTEMA
+Cliente / Usuario: Se registra, arma su pedido a través del menú interactivo, realiza reservas 
+y recibe la confirmación y factura.
+Mesero: Toma comandas digitales, asigna mesas físicas a los clientes y gestiona el servicio 
+en salón.
+Administrador: Supervisa ventas, configura el sistema, gestiona proveedores, precios, 
+empleados e inventario.
+Sistema de Información: Autentica usuarios, valida inventario en tiempo real, calcula totales,  
+almacena datos y sincroniza terminales.
+6. ENTRADAS, PROCESOS Y SALIDAS
+Entrada Proceso Salida
+Datos personales del 
+clienteRegistro y validación Cuenta creada y acceso al 
+menú
+Selección de platos y mesa Armado del pedido y 
+validación de inventarioRecibo de pago y 
+confirmación
+Comanda del mesero Envío a cocina y 
+actualización de mesaComanda impresa y mesa 
+en "Ocupada"
+Solicitud de cuenta Cálculo de totales, 
+impuestos y propinasFactura electrónica y 
+notificación
+Datos de proveedores e 
+inventarioControl de stock y ventas 
+diariasReportes analíticos y 
+alertas
+7. REQUERIMIENTOS
+Funcionales: No funcionales:
+• Registrar clientes, meseros y 
+administradores con roles diferenciados.
+• Permitir inicio de sesión con credenciales 
+seguras.
+• Mostrar el menú interactivo con fotos, 
+descripciones y precios.
+• Crear, modificar y cancelar pedidos.
+• Gestionar reservas de mesas por fecha y 
+hora.
+• Asignar mesas físicas y actualizar su 
+estado.• Tiempo de respuesta inferior a 3 segundos 
+por transacción.
+• Disponibilidad del sistema ≥ 99%.
+• Interfaz intuitiva y adaptable (PC, tablet).
+• Seguridad con autenticación, roles y 
+cifrado.
+• Copias de seguridad diarias automáticas.
+• Escalabilidad para múltiples sucursales.
+• Validar inventario en tiempo real y generar 
+alertas.
+• Calcular totales con impuestos y propinas.
+• Emitir factura electrónica y comanda en 
+cocina.
+• Generar reportes de ventas y estadísticas.
+8. TECNOLOGÍAS UTILIZADAS
+FrontendHTML5, CSS3, JavaScript y framework React (interfaz web 
+responsiva).
+Backend Node.js con Express (lógica del servidor y API REST).
+Base de datos MySQL (clientes, pedidos, inventario, facturas).
+Autenticación JSON Web Tokens (JWT) con cifrado bcrypt para contraseñas.
+Facturación Integración con API de proveedor autorizado por la DIAN.
+Pagos Pasarela Wompi o PayU.
+Impresión cocina Driver ESC/POS para impresoras térmicas.
+Notificaciones SMTP (correo) y Firebase Cloud Messaging (push).
+Versionamiento Git y repositorio en GitHub.
+Despliegue Servidor en la nube (AWS o DigitalOcean).
+9. SEGURIDAD
+• Autenticación mediante usuario y contraseña con cifrado bcrypt.
+• Control de acceso por roles: cliente, mesero y administrador, cada uno con permisos 
+limitados.
+• Uso de tokens JWT para mantener sesiones seguras.
+• Validación de datos en formularios para prevenir inyecciones SQL y ataques XSS.
+• Conexión cifrada mediante HTTPS (certificado SSL).
+• Copias de seguridad diarias de la base de datos.
+• Cumplimiento de la Ley 1581 de 2012 sobre protección de datos personales.
+• Registro (log) de accesos y transacciones financieras para auditoría.
+10. DIAGRAMA DE FLUJO
+Flujo general del sistema:
+Inicio → Inicio de sesión → Validación de credenciales → Selección de rol →
+[Cliente] Visualizar menú → Armar pedido o reserva → Confirmar → Pago → Recibo
+[Mesero] Ver estado de mesas → Tomar comanda → Enviar a cocina → Gestionar servicio →  
+Procesar cuenta
+[Administrador] Supervisar ventas → Consultar reportes → Gestionar inventario y empleados
+[Sistema] Validar inventario → Calcular totales → Generar factura electrónica → Imprimir 
+comanda → Notificar al cliente → Fin
+Explicación:
+El flujo comienza con la autenticación del usuario, que determina el rol y las funciones 
+disponibles. Los clientes arman pedidos o reservas, los meseros toman comandas y 
+gestionan el servicio, y el administrador supervisa la operación. El sistema actúa como 
+intermediario validando inventario, calculando totales, generando factura electrónica y 
+enviando notificaciones, cerrando el ciclo con la actualización del estado de la mesa.
+11. EVIDENCIAS
+Capturas de pantalla previstas como evidencia del funcionamiento del sistema:
+• Pantalla de inicio de sesión y registro de usuarios.
+• Menú interactivo con la lista de platos y precios.
+• Pantalla de reserva de mesas.
+• Interfaz del mesero con el estado de las mesas del salón.
+• Comanda digital enviada a cocina.
+• Factura electrónica generada al cierre de la cuenta.
+• Panel del administrador con reportes de ventas y alertas de stock bajo.
+(Las capturas se adjuntarán en la versión final del entregable durante la fase de pruebas.)
+12. IMPACTO DEL SISTEMA
+• Reduce los tiempos de atención al cliente al eliminar la toma manual de comandas.
+• Disminuye los errores en pedidos gracias a la comunicación directa entre salón y cocina.
+• Mejora la organización del restaurante al centralizar reservas, pedidos y facturación.
+• Optimiza el control del inventario y reduce pérdidas por mermas no registradas.
+• Facilita la toma de decisiones del administrador con reportes y estadísticas en tiempo real.
+• Incrementa la satisfacción del cliente al ofrecer un servicio ágil y confiable.
+• Estandariza los procesos y prepara al restaurante para escalar a más sucursales.
+13. RECURSOS UTILIZADOS
+Hardware Software Otros
+• Computadores (mín. 8 GB  
+RAM)
+• Tablets para meseros
+• Impresora térmica
+• Router WiFi
+• Servidor local o en la nube• Visual Studio Code
+• Node.js y npm
+• MySQL Workbench
+• Git y GitHub
+• Postman (pruebas API)
+• Figma (diseño UI)
+• Navegador web• Conexión estable a 
+internet
+• Dominio web
+• Servicio de hosting
+• Capacitación al personal
+14. CONCLUSIONES
+El desarrollo del Sistema de Gestión y Pedido de Restaurante (SGPR) permitió aplicar los 
+conocimientos de la asignatura en un caso real del sector gastronómico, integrando el análisis  
+de procesos, la definición de requerimientos y el diseño de una solución tecnológica acorde a 
+las necesidades del negocio.
+El proyecto evidencia cómo la automatización de procesos manuales puede generar impactos  
+positivos en términos de eficiencia operativa, control del inventario y satisfacción del cliente. 
+Asimismo, refuerza la importancia de contar con una correcta documentación, una 
+arquitectura clara y medidas adecuadas de seguridad de la información.
+Como mejoras futuras se plantean el desarrollo de una aplicación móvil nativa para clientes, 
+la integración con plataformas de domicilios, módulos de fidelización y reportes predictivos 
+basados en inteligencia artificial para anticipar la demanda y optimizar la gestión del 
+inventario.
+Elaborado por: Revisado por: Aprobado por:
+Jaime Pava
+Omar Altamiranda
+Jean Carlos Julio
+Juan Gómez
+David Pérez
+Firma: _______________Janer E. Pava
+Firma: _______________Administrador
+del restaurante
+Firma: _______________
